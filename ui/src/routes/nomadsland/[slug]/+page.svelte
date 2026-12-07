@@ -63,3 +63,11 @@
 		{/if}
 	</article>
 {/if}
+
+<style>
+	:global(.prose a) {
+		text-decoration: underline;
+		color: var(--color-card);
+		/*filter: brightness(1.5);*/
+	}
+</style>

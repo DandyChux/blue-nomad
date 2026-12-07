@@ -33,13 +33,20 @@
 		value: string | number | boolean | null,
 	) {
 		const url = new URL(page.url);
+
 		if (value === null || value === "" || value === false) {
 			url.searchParams.delete(key);
 		} else {
 			url.searchParams.set(key, String(value));
 		}
+
 		if (key !== "page") url.searchParams.delete("page");
-		goto(url, { keepFocus: true, replaceState: true, noScroll: true });
+
+		goto(url, {
+			keepFocus: true,
+			replaceState: true,
+			noScroll: key !== "page",
+		});
 	}
 
 	const debouncedSearch = debounce(
@@ -234,8 +241,9 @@
 							{#if isSoldOut}
 								<Badge
 									class="absolute top-3 left-3 tracking-widest text-white"
-									>Sold Out</Badge
 								>
+									Sold Out
+								</Badge>
 							{/if}
 
 							<!-- Hover Overlay with Description -->
@@ -301,10 +309,9 @@
 							</Pagination.Item>
 							{#each pages as pg (pg.key)}
 								{#if pg.type === "ellipsis"}
-									<Pagination.Item
-										><Pagination.Ellipsis
-										/></Pagination.Item
-									>
+									<Pagination.Item>
+										<Pagination.Ellipsis />
+									</Pagination.Item>
 								{:else}
 									<Pagination.Item>
 										<Pagination.Link
